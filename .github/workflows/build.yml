@@ -132,16 +132,3 @@ jobs:
         with:
           files: dist/*.jar
           fail_on_unmatched_files: true
-          generate_release_notes: true
-          body: |
-            ## MSCS 音乐共享系统 ${{ github.ref_name }}
-
-            | 文件 | 用途 |
-            |---|---|
-            | `MSCS-Plugin-*.jar` | 服务端插件，放进 `plugins/` |
-            | `MSCS-Forge-*.jar` | Forge 客户端模组，放进 `mods/` |
-            | `MSCS-Fabric-*.jar` | Fabric 客户端模组，放进 `mods/` |
-
-            目标版本：Minecraft Java Edition 26.3 · Java 25
-
-            许可协议：GPL-3.0
