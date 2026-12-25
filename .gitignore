@@ -8,8 +8,8 @@ out/
 # 发布用成品 jar（不入库）
 mscs-release/
 *.jar
-!gradle/wrapper/gradle-wrapper.jar
-!mappings/empty-mappings.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+!**/mappings/empty-mappings.jar
 
 # IDE
 .idea/
