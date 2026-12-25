@@ -5,7 +5,7 @@
   "name": "MSCS Client (Fabric)",
   "description": "音乐共享系统客户端：目录自动扫描、聊天快捷条控制、分块接收与本地播放。",
   "authors": ["MSCS"],
-  "license": "MIT",
+  "license": "GPL-3.0",
   "environment": "client",
   "entrypoints": {
     "client": ["com.mscs.fabric.MscsFabric"]

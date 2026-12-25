@@ -1,0 +1,64 @@
+name: Bug report
+description: 报告 MSCS 的问题
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请先确认：**服务端插件版本**、**客户端模组版本（Forge/Fabric）**、**Minecraft 版本**三者都要填。
+
+  - type: input
+    id: mc-version
+    attributes:
+      label: Minecraft 版本
+      placeholder: "26.3"
+    validations:
+      required: true
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: 服务端插件版本
+      placeholder: "1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: client-side
+    attributes:
+      label: 客户端模组
+      options:
+        - Forge
+        - Fabric
+        - 两端都装了
+        - 都没装（只有服务端）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: server-core
+    attributes:
+      label: 服务端核心
+      options:
+        - Paper
+        - Purpur
+        - Spigot
+        - CraftBukkit
+        - 其它
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 期望的行为 vs 实际行为
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志
+      description: 插件日志与客户端崩溃报告
+      render: shell

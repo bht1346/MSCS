@@ -1,0 +1,147 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAVA_VERSION: '25'
+
+jobs:
+  plugin:
+    name: Server Plugin
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Cache Maven
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('mscs-plugin/pom.xml') }}
+          restore-keys: maven-${{ runner.os }}-
+
+      - name: Build
+        working-directory: mscs-plugin
+        run: mvn -B -U clean package
+
+      - name: Test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: mscs-plugin/target/surefire-reports/
+          if-no-files-found: ignore
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mscs-plugin
+          path: mscs-plugin/target/MSCS-Plugin-*.jar
+          if-no-files-found: error
+
+  forge:
+    name: Forge Client Mod
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        working-directory: mscs-forge
+        run: ./gradlew build --no-daemon --no-configuration-cache --stacktrace
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mscs-forge
+          path: mscs-forge/build/libs/MSCS-Forge-*.jar
+          if-no-files-found: error
+
+  fabric:
+    name: Fabric Client Mod
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        working-directory: mscs-fabric
+        run: ./gradlew build --no-daemon --no-configuration-cache --stacktrace
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mscs-fabric
+          path: mscs-fabric/build/libs/MSCS-Fabric-*.jar
+          if-no-files-found: error
+
+  release:
+    name: Publish Release
+    needs: [plugin, forge, fabric]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: List files
+        run: ls -lh dist
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.jar
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          body: |
+            ## MSCS 音乐共享系统 ${{ github.ref_name }}
+
+            | 文件 | 用途 |
+            |---|---|
+            | `MSCS-Plugin-*.jar` | 服务端插件，放进 `plugins/` |
+            | `MSCS-Forge-*.jar` | Forge 客户端模组，放进 `mods/` |
+            | `MSCS-Fabric-*.jar` | Fabric 客户端模组，放进 `mods/` |
+
+            目标版本：Minecraft Java Edition 26.3 · Java 25
+
+            许可协议：GPL-3.0
