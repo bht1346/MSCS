@@ -1,0 +1,47 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+version = project.property('version')
+group = project.property('group')
+
+// 客户端纯 Java 核心源码级复用，仍产出独立 jar
+sourceSets.main.java.srcDir '../mscs-client-core/src/main/java'
+
+loom {
+    // 26.3 起 Mojang 不再发布 client_mappings，官方 jar 已带可读类名
+    noIntermediateMappings()
+    // 纯客户端模组，不做 splitEnvironmentSourceSets，main 源码集直接使用客户端依赖
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings files('mappings/empty-mappings.jar') // 26.3 官方 jar 自带可读类名，仅需满足 Loom 配置非空
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    // 26.3 无官方映射，fabric-api 的 sources jar 仍为中间名无法重映射；仅取主 jar
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}") {
+        artifact { type = 'jar' }
+    }
+    implementation 'javazoom:jlayer:1.0.1'
+    include 'javazoom:jlayer:1.0.1' // Jar-in-Jar 打进最终模组 jar
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar') {
+    archiveFileName = 'MSCS-Fabric-1.0.0.jar'
+}

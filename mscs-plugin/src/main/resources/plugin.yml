@@ -1,0 +1,23 @@
+name: MSCS
+main: com.mscs.plugin.MscsPlugin
+version: ${project.version}
+api-version: '1.13'
+description: 音乐共享系统 —— 目录自动扫描、指定播放、二进制分块下发、全聊天控制
+author: MSCS
+commands:
+  ms:
+    description: 音乐共享指令
+    usage: /ms <play|pause|resume|stop|seek|list|st|reload>
+permissions:
+  mscs.level.1:
+    description: 一级管理员音乐权限
+    default: op
+  mscs.level.2:
+    description: 二级管理员音乐权限
+    default: op
+  mscs.level.3:
+    description: 三级管理员音乐权限
+    default: op
+  mscs.level.4:
+    description: 四级管理员音乐权限
+    default: op

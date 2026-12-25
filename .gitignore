@@ -1,0 +1,24 @@
+# 构建产物与缓存
+target/
+build/
+out/
+.gradle/
+*.class
+
+# 发布用成品 jar（不入库）
+mscs-release/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+!mappings/empty-mappings.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# 系统
+.DS_Store
+Thumbs.db

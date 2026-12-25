@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "mscs",
+  "version": "${version}",
+  "name": "MSCS Client (Fabric)",
+  "description": "音乐共享系统客户端：目录自动扫描、聊天快捷条控制、分块接收与本地播放。",
+  "authors": ["MSCS"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.mscs.fabric.MscsFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[66,)"
+license="MIT"
+clientSideOnly=true
+
+[[mods]]
+modId="mscs"
+version="1.0.0"
+displayName="MSCS Client (Forge)"
+authors="MSCS"
+description='''音乐共享系统客户端：目录自动扫描、聊天快捷条控制、分块接收与本地播放。'''
+
+[[dependencies.mscs]]
+    modId="forge"
+    mandatory=true
+    versionRange="[66,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.mscs]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.3,26.4,)"
+    ordering="NONE"
+    side="CLIENT"
