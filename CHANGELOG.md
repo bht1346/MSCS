@@ -2,6 +2,19 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.0.0] - 2026-12-26
+
+适配 Minecraft **26.4** 与 **26.4.1**，三端主版本更新。
+
+### 变更
+
+- 服务端插件编译目标升级至 Spigot API `26.4-R0.1-SNAPSHOT`（26.4.1 沿用同一 Bukkit API）
+- Forge 客户端升级至 Forge `26.4-67.0.8`，`mods.toml` 声明 `minecraft [26.4,26.5)`、`forge [67,)`，覆盖 26.4 与 26.4.1（Forge 68.x）
+- Fabric 客户端升级至 `minecraft 26.4` + Fabric API `0.169.4+26.4`，`fabric.mod.json` 声明 `minecraft ~26.4`，覆盖 26.4 与 26.4.1
+- 经逐类比对与双版本实测构建：26.4 与 26.4.1 的原版、Forge、Fabric API 与 MSCS 所用部分完全一致，
+  **每个端只需一个 jar 即可同时兼容两个版本**，协议与功能保持不变
+- 优化 Fabric 仓库解析顺序，通用依赖走 Maven Central，Fabric 仓库仅承载 `net.fabricmc.*`
+
 ## [1.2.0] - 2026-12-26
 
 彩蛋音乐改为远程仓库方案，并新增应季彩蛋。

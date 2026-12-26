@@ -17,13 +17,20 @@ loom {
 
 repositories {
     mavenCentral()
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+        content {
+            includeGroupByRegex 'net\\.fabricmc(\\..*)?'
+        }
+    }
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings files('mappings/empty-mappings.jar') // 26.3 官方 jar 自带可读类名，仅需满足 Loom 配置非空
+    mappings files('mappings/empty-mappings.jar') // 26.4 官方 jar 自带可读类名，仅需满足 Loom 配置非空
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
-    // 26.3 无官方映射，fabric-api 的 sources jar 仍为中间名无法重映射；仅取主 jar
+    // 26.4 无官方映射，fabric-api 的 sources jar 仍为中间名无法重映射；仅取主 jar
     modImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}") {
         artifact { type = 'jar' }
     }
@@ -44,5 +51,5 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 tasks.named('jar') {
-    archiveFileName = 'MSCS-Fabric-1.2.0.jar'
+    archiveFileName = 'MSCS-Fabric-2.0.0.jar'
 }

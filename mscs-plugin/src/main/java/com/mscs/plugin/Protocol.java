@@ -16,7 +16,7 @@ public final class Protocol {
     public static final String CHANNEL = "mscs:main";
     public static final int VERSION = 1;
 
-    /** 26.3 Messenger.MAX_MESSAGE_SIZE = 1048576；仍按 <=24KB 分块保守设计 */
+    /** 26.4 / 26.4.1 Messenger.MAX_MESSAGE_SIZE = 1048576；仍按 <=24KB 分块保守设计 */
     public static final int MAX_PACKET = 1048576;
     public static final int CHUNK_SIZE = 24 * 1024;
 

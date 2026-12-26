@@ -6,7 +6,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 /**
- * 26.3 原版 CustomPayload 载荷：直接透传协议 byte[]，不额外加长度前缀，
+ * 26.4 / 26.4.1 原版 CustomPayload 载荷：直接透传协议 byte[]，不额外加长度前缀，
  * 与 Bukkit 服务端收到的 byte[] 逐字节一致。
  */
 public record MscsPayload(byte[] data) implements CustomPacketPayload {

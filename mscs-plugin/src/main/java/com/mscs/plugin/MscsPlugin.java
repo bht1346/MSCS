@@ -18,7 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * 音乐共享系统 —— 服务端插件（Bukkit/Spigot 标准 API，一个 jar 通用）。
- * 支持 Paper / Purpur / Spigot / CraftBukkit 等 26.3 主流插件服，不依赖 Paper 专有 API。
+ * 支持 Paper / Purpur / Spigot / CraftBukkit 等 26.4 / 26.4.1 主流插件服，不依赖 Paper 专有 API。
  */
 public final class MscsPlugin extends JavaPlugin implements PluginMessageListener, Listener {
     private static final String README_TEXT =

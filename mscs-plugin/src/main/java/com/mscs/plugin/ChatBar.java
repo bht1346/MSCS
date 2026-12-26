@@ -8,7 +8,7 @@ import org.bukkit.entity.Player;
 
 /**
  * 唯一控制界面：聊天栏可点击快捷条。
- * 26.3 起告示牌不再自动执行点击事件，故必须使用聊天组件。
+ * 26.3 起告示牌不再自动执行点击事件（26.4 / 26.4.1 同样），故必须使用聊天组件。
  */
 public final class ChatBar {
     private ChatBar() {}

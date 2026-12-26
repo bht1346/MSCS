@@ -5,10 +5,10 @@
 
   <p align="center">
     <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-blue.svg"></a>
-    <img alt="Minecraft 26.3" src="https://img.shields.io/badge/Minecraft-26.3-6BAF4A?style=flat-square&logo=minecraft&logoColor=white">
+    <img alt="Minecraft 26.4 / 26.4.1" src="https://img.shields.io/badge/Minecraft-26.4%20%2F%2026.4.1-6BAF4A?style=flat-square&logo=minecraft&logoColor=white">
     <img alt="Java 25" src="https://img.shields.io/badge/Java-25-ED8B00?style=flat-square&logo=openjdk&logoColor=white">
-    <img alt="Fabric" src="https://img.shields.io/badge/Fabric-0.165.0%2B26.3-DB14AF?style=flat-square">
-    <img alt="Forge" src="https://img.shields.io/badge/Forge-66.1.0-1E2A32?style=flat-square">
+    <img alt="Fabric" src="https://img.shields.io/badge/Fabric-0.169.4%2B26.4-DB14AF?style=flat-square">
+    <img alt="Forge" src="https://img.shields.io/badge/Forge-67.0.8-1E2A32?style=flat-square">
   </p>
 
   <p align="center">
@@ -201,10 +201,12 @@ Admin tiers come from the **standard Bukkit permission nodes** `mscs.level.1` â€
 
 | Side | Target | Stack | Notes |
 |---|---|---|---|
-| Server | Minecraft **26.3** | Bukkit/Spigot standard API, Java 25 | One jar for Paper / Purpur / Spigot / CraftBukkit |
-| Client | Minecraft **26.3** | Forge **66.1.0**, Java 25 | 0-mixin |
-| Client | Minecraft **26.3** | Fabric Loader **0.20.1** + Fabric API **0.165.0+26.3** | 0-mixin |
+| Server | Minecraft **26.4 / 26.4.1** | Bukkit/Spigot standard API, Java 25 | One jar for Paper / Purpur / Spigot / CraftBukkit |
+| Client | Minecraft **26.4 / 26.4.1** | Forge **67.0.8** (works with Forge 67.x / 68.x), Java 25 | 0-mixin |
+| Client | Minecraft **26.4 / 26.4.1** | Fabric Loader **0.20.1** + Fabric API **0.169.4+26.4** (use the matching 26.4.1 build on 26.4.1) | 0-mixin |
 
+Minecraft 26.4 and 26.4.1 share the same vanilla, Forge and Fabric APIs used by MSCS,
+so **one jar per side supports both versions**.
 Server and client talk over vanilla `CustomPayload` (Plugin Message) on channel `mscs:main`.
 MP3 decoding uses the pure-Java **JLayer** library â€” no native dependencies, bundled into the mod jars.
 
@@ -216,9 +218,9 @@ All artifacts live in [Releases](https://github.com/bht1346/MSCS/releases):
 
 | File | Purpose |
 |---|---|
-| `MSCS-Plugin-1.1.0.jar` | Server plugin, goes into `plugins/` |
-| `MSCS-Forge-1.1.0.jar` | Forge client mod, goes into `mods/` |
-| `MSCS-Fabric-1.1.0.jar` | Fabric client mod, goes into `mods/` |
+| `MSCS-Plugin-2.0.0.jar` | Server plugin, goes into `plugins/` |
+| `MSCS-Forge-2.0.0.jar` | Forge client mod, goes into `mods/` |
+| `MSCS-Fabric-2.0.0.jar` | Fabric client mod, goes into `mods/` |
 
 > Download only from this repository's Releases. Mirrored copies cannot be guaranteed untampered.
 

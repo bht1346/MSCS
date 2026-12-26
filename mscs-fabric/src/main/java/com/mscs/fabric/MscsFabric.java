@@ -47,7 +47,7 @@ public final class MscsFabric implements ClientModInitializer {
             }
         });
 
-        // 26.3 起用 ClientLevelEvents 替代旧的 ClientPlayConnectionEvents
+        // 26.4 / 26.4.1 沿用 ClientLevelEvents 替代旧的 ClientPlayConnectionEvents
         ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((mc, level) -> {
             client.onDisconnect();
             easterEgg.reset();

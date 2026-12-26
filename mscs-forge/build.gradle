@@ -5,7 +5,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-version = '1.2.0'
+version = '2.0.0'
 group = 'com.mscs'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -32,7 +32,9 @@ repositories {
 }
 
 dependencies {
-    implementation minecraft.dependency('net.minecraftforge:forge:26.3-66.1.0')
+    // 默认以 26.4 编译；26.4.1 与 26.4 的 API 一致，同一 jar 同时兼容两者
+    def forgeVersion = project.findProperty('forge_version') ?: '26.4-67.0.8'
+    implementation minecraft.dependency("net.minecraftforge:forge:${forgeVersion}")
     implementation 'javazoom:jlayer:1.0.1'
     annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
 }
@@ -43,7 +45,7 @@ tasks.withType(JavaCompile).configureEach {
 
 // 把 JLayer 打进成品 jar，玩家无需额外安装
 tasks.named('jar') {
-    archiveFileName = 'MSCS-Forge-1.2.0.jar'
+    archiveFileName = 'MSCS-Forge-2.0.0.jar'
     from {
         configurations.runtimeClasspath
             .filter { it.name.startsWith('jlayer') }

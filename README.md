@@ -5,10 +5,10 @@
 
   <p align="center">
     <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-blue.svg"></a>
-    <img alt="Minecraft 26.3" src="https://img.shields.io/badge/Minecraft-26.3-6BAF4A?style=flat-square&logo=minecraft&logoColor=white">
+    <img alt="Minecraft 26.4 / 26.4.1" src="https://img.shields.io/badge/Minecraft-26.4%20%2F%2026.4.1-6BAF4A?style=flat-square&logo=minecraft&logoColor=white">
     <img alt="Java 25" src="https://img.shields.io/badge/Java-25-ED8B00?style=flat-square&logo=openjdk&logoColor=white">
-    <img alt="Fabric" src="https://img.shields.io/badge/Fabric-0.165.0%2B26.3-DB14AF?style=flat-square">
-    <img alt="Forge" src="https://img.shields.io/badge/Forge-66.1.0-1E2A32?style=flat-square">
+    <img alt="Fabric" src="https://img.shields.io/badge/Fabric-0.169.4%2B26.4-DB14AF?style=flat-square">
+    <img alt="Forge" src="https://img.shields.io/badge/Forge-67.0.8-1E2A32?style=flat-square">
   </p>
 
   <p align="center">
@@ -195,10 +195,11 @@
 
 | 端 | 目标版本 | 技术栈 | 说明 |
 |---|---|---|---|
-| 服务端 | Minecraft **26.3** | Bukkit/Spigot 标准 API，Java 25 | 一个 jar 通用，Paper / Purpur / Spigot / CraftBukkit 均可用 |
-| 客户端 | Minecraft **26.3** | Forge **66.1.0**，Java 25 | 0-mixin |
-| 客户端 | Minecraft **26.3** | Fabric Loader **0.20.1** + Fabric API **0.165.0+26.3** | 0-mixin |
+| 服务端 | Minecraft **26.4 / 26.4.1** | Bukkit/Spigot 标准 API，Java 25 | 一个 jar 通用，Paper / Purpur / Spigot / CraftBukkit 均可用 |
+| 客户端 | Minecraft **26.4 / 26.4.1** | Forge **67.0.8**（兼容 Forge 67.x / 68.x），Java 25 | 0-mixin |
+| 客户端 | Minecraft **26.4 / 26.4.1** | Fabric Loader **0.20.1** + Fabric API **0.169.4+26.4**（26.4.1 需对应 26.4.1 的 Fabric API） | 0-mixin |
 
+26.4 与 26.4.1 的原版及 Forge/Fabric API 一致，因此**三端各只需一个 jar 即可同时兼容两个版本**。
 服务端与客户端通过原版 `CustomPayload`（Plugin Message）通信，通道名 `mscs:main`。
 音频解码使用纯 Java 库 **JLayer**，无原生库依赖，已内置进模组 jar。
 
@@ -210,9 +211,9 @@
 
 | 文件 | 用途 |
 |---|---|
-| `MSCS-Plugin-1.1.0.jar` | 服务端插件，放进 `plugins/` |
-| `MSCS-Forge-1.1.0.jar` | Forge 客户端模组，放进 `mods/` |
-| `MSCS-Fabric-1.1.0.jar` | Fabric 客户端模组，放进 `mods/` |
+| `MSCS-Plugin-2.0.0.jar` | 服务端插件，放进 `plugins/` |
+| `MSCS-Forge-2.0.0.jar` | Forge 客户端模组，放进 `mods/` |
+| `MSCS-Fabric-2.0.0.jar` | Fabric 客户端模组，放进 `mods/` |
 
 > 建议只从本仓库的 Releases 下载。第三方转载的安装包无法保证内容未被篡改。
 

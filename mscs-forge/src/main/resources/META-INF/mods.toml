@@ -1,11 +1,11 @@
 modLoader="javafml"
-loaderVersion="[66,)"
+loaderVersion="[67,)"
 license="GPL-3.0"
 clientSideOnly=true
 
 [[mods]]
 modId="mscs"
-version="1.0.0"
+version="2.0.0"
 displayName="MSCS Client (Forge)"
 authors="MSCS"
 description='''音乐共享系统客户端：目录自动扫描、聊天快捷条控制、分块接收与本地播放。'''
@@ -13,13 +13,13 @@ description='''音乐共享系统客户端：目录自动扫描、聊天快捷�
 [[dependencies.mscs]]
     modId="forge"
     mandatory=true
-    versionRange="[66,)"
+    versionRange="[67,)"
     ordering="NONE"
     side="CLIENT"
 
 [[dependencies.mscs]]
     modId="minecraft"
     mandatory=true
-    versionRange="[26.3,26.4,)"
+    versionRange="[26.4,26.5)"
     ordering="NONE"
     side="CLIENT"
