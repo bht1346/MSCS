@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import com.mscs.client.ClientProtocol;
 import com.mscs.client.EasterEgg;
 import com.mscs.client.MusicClient;
+import com.mscs.client.SeasonalEgg;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -51,6 +52,11 @@ public final class MscsForge {
                 LocalPlayer player = Minecraft.getInstance().player;
                 if (player != null) player.sendSystemMessage(Component.literal(message));
             }
+
+            @Override
+            public void runOnClientThread(Runnable task) {
+                Minecraft.getInstance().execute(task);
+            }
         });
 
         CustomPayloadEvent.BUS.addListener(event -> {
@@ -63,7 +69,11 @@ public final class MscsForge {
             client.onServerPacket(data);
         });
 
-        ClientPlayerNetworkEvent.LoggingIn.BUS.addListener(event -> client.sendHello());
+        ClientPlayerNetworkEvent.LoggingIn.BUS.addListener(event -> {
+            client.sendHello();
+            // 应季彩蛋：进入服务器时按日期自动播放
+            seasonalEgg.onJoin();
+        });
         ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(event -> {
             client.onDisconnect();
             easterEgg.reset();
@@ -71,6 +81,7 @@ public final class MscsForge {
 
         // 内置彩蛋：在完整水源中持续停留达到阈值后触发
         easterEgg = new EasterEgg(client);
+        seasonalEgg = new SeasonalEgg(client);
         ClientTickEvent.Post.BUS.addListener(event -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.player != null && mc.level != null) {
@@ -83,4 +94,5 @@ public final class MscsForge {
     }
 
     private static EasterEgg easterEgg;
+    private static SeasonalEgg seasonalEgg;
 }

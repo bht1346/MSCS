@@ -91,9 +91,14 @@ it works fine on a phone.
 ### The deep-sea easter egg
 
 There is a hidden **built-in easter egg track** in the game — not a file from
-your folder, not something the server sent. It lives inside the mod jar itself
-and quietly starts playing when a certain condition is met. We won't tell you
-how to trigger it here. Go spend some time in the water. Maybe you'll hear it.
+your folder, not something the server sent. The mod pulls it from a public
+repository at runtime (the audio never ships inside the install package, so the
+mod stays small), and it quietly starts playing when a certain condition is met.
+We won't tell you how to trigger it here. Go spend some time in the water.
+Maybe you'll hear it.
+
+In certain seasons of the year, another **seasonal track** starts playing on its
+own the moment you join a server. No spoilers either — stay alert.
 
 ### Zero cache, zero litter
 
@@ -108,7 +113,7 @@ do not own. Therefore:
 
 - **No Paper-only APIs** — one jar runs on Paper, Purpur, Spigot, CraftBukkit and other mainstream plugin servers
 - **0-mixin** — official events and official APIs only
-- **No accounts, no telemetry, no network calls**
+- **No accounts, no telemetry**; the only network call the client ever makes is fetching the easter-egg track from a public repository
 - **Visible folders plus a `说明.txt`** so ordinary players never get spooked by an unfamiliar file
 - Permission checks use standard Bukkit permission nodes, so any permission plugin works
 

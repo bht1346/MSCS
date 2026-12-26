@@ -44,5 +44,5 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 tasks.named('jar') {
-    archiveFileName = 'MSCS-Fabric-1.1.0.jar'
+    archiveFileName = 'MSCS-Fabric-1.2.0.jar'
 }

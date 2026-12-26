@@ -18,6 +18,8 @@ public final class MusicClient {
         void sendToServer(byte[] payload);
         default void log(String message) {}
         default void chat(String message) {}
+        /** 把任务调度回客户端主线程（网络回调里播放音频必须走这里） */
+        default void runOnClientThread(Runnable task) { task.run(); }
     }
 
     private final LocalLibrary library;
@@ -40,6 +42,32 @@ public final class MusicClient {
 
     /** 转发一条日志（仅记录，不打扰玩家） */
     public void notifyLog(String message) { sender.log(message); }
+
+    /**
+     * 拉取并播放彩蛋音乐：音频存在公开仓库，运行时下载，不占用模组 jar 体积。
+     * 下载在后台线程进行，播放回调切回客户端主线程。
+     *
+     * @param trackId 仓库中的曲目标识
+     * @param hint    播放前给玩家的提示语
+     */
+    public void playRemoteTrack(String trackId, String hint) {
+        File target = new File(library.getTmpDir(), trackId + ".mp3");
+        sender.log("正在拉取彩蛋音乐: " + trackId);
+        RemoteTrack.fetch(trackId, target).whenComplete((file, error) -> {
+            if (error != null) {
+                sender.log("拉取彩蛋音乐失败: " + error.getMessage());
+                return;
+            }
+            sender.runOnClientThread(() -> {
+                try {
+                    if (hint != null && !hint.isEmpty()) sender.chat(hint);
+                    player.play(file, 0);
+                } catch (RuntimeException e) {
+                    sender.log("播放彩蛋音乐失败: " + e.getMessage());
+                }
+            });
+        });
+    }
 
     public void sendHello() {
         try {
@@ -149,8 +177,10 @@ public final class MusicClient {
     public void cleanupBuffer() {
         File buffer = library.getBufferFile();
         if (buffer.exists()) buffer.delete();
-        File egg = new File(library.getTmpDir(), "tide_hidden.mp3");
-        if (egg.exists()) egg.delete();
+        for (String trackId : RemoteTrack.TRACK_IDS) {
+            File egg = new File(library.getTmpDir(), trackId + ".mp3");
+            if (egg.exists()) egg.delete();
+        }
     }
 
     public void onDisconnect() {

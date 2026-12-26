@@ -1,11 +1,5 @@
 package com.mscs.client;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
-
 /**
  * 内置彩蛋：潮汐。
  *
@@ -13,10 +7,13 @@ import java.nio.file.StandardCopyOption;
  * 播放器空闲时会响起一段内置的背景音乐。旁观模式不计时，
  * 离开水会重置计时，每次触发后需要重新离开并再次进入水源。
  *
+ * 音频不打包进模组，而是运行时从公开仓库的镜像站拉取，
+ * 因此模组体积不受影响。
+ *
  * 触发条件不属于公开文档内容，介绍中只提及存在彩蛋。
  */
 public final class EasterEgg {
-    public static final String ASSET_PATH = "/assets/mscs/easter_egg/tide.mp3";
+    public static final String TRACK_ID = "tide";
     public static final String HINT = "[MSCS] 远处传来了潮汐声……";
 
     /** 需要连续在水中停留的 tick 数：15 分钟 * 60 秒 * 20 tick */
@@ -102,21 +99,6 @@ public final class EasterEgg {
     }
 
     private void playInternal() {
-        try {
-            File tmp = client.library().getTmpDir();
-            tmp.mkdirs();
-            File out = new File(tmp, "tide_hidden.mp3");
-            try (InputStream in = EasterEgg.class.getResourceAsStream(ASSET_PATH)) {
-                if (in == null) {
-                    client.notifyLog("内置彩蛋音乐缺失: " + ASSET_PATH);
-                    return;
-                }
-                Files.copy(in, out.toPath(), StandardCopyOption.REPLACE_EXISTING);
-            }
-            client.notifyChat(HINT);
-            client.player().play(out, 0);
-        } catch (IOException e) {
-            client.notifyLog("播放彩蛋音乐失败: " + e.getMessage());
-        }
+        client.playRemoteTrack(TRACK_ID, HINT);
     }
 }

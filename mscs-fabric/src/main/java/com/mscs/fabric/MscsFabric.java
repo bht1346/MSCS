@@ -2,6 +2,7 @@ package com.mscs.fabric;
 
 import com.mscs.client.EasterEgg;
 import com.mscs.client.MusicClient;
+import com.mscs.client.SeasonalEgg;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -16,6 +17,7 @@ public final class MscsFabric implements ClientModInitializer {
     private static final Logger LOGGER = LoggerFactory.getLogger("mscs");
     private static MusicClient client;
     private static EasterEgg easterEgg;
+    private static SeasonalEgg seasonalEgg;
 
     @Override
     public void onInitializeClient() {
@@ -38,6 +40,11 @@ public final class MscsFabric implements ClientModInitializer {
                     mc.player.sendSystemMessage(Component.literal(message));
                 }
             }
+
+            @Override
+            public void runOnClientThread(Runnable task) {
+                Minecraft.getInstance().execute(task);
+            }
         });
 
         // 26.3 起用 ClientLevelEvents 替代旧的 ClientPlayConnectionEvents
@@ -45,12 +52,15 @@ public final class MscsFabric implements ClientModInitializer {
             client.onDisconnect();
             easterEgg.reset();
             client.sendHello();
+            // 应季彩蛋：进入服务器时按日期自动播放
+            seasonalEgg.onJoin();
         });
         ClientPlayNetworking.registerGlobalReceiver(MscsPayload.TYPE,
                 (payload, context) -> context.client().execute(() -> client.onServerPacket(payload.data())));
 
         // 内置彩蛋：在完整水源中持续停留达到阈值后触发
         easterEgg = new EasterEgg(client);
+        seasonalEgg = new SeasonalEgg(client);
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (mc.player != null && mc.level != null) {
                 easterEgg.tick(mc.player.isAlive(), mc.player.isUnderWater(), mc.player.isSpectator());
