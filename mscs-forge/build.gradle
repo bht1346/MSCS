@@ -5,13 +5,14 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-version = '1.0.0'
+version = '1.1.0'
 group = 'com.mscs'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 // 客户端纯 Java 核心源码级复用，仍产出独立 jar
 sourceSets.main.java.srcDir '../mscs-client-core/src/main/java'
+sourceSets.main.resources.srcDir '../mscs-client-core/src/main/resources'
 
 minecraft {
     runs {
@@ -42,7 +43,7 @@ tasks.withType(JavaCompile).configureEach {
 
 // 把 JLayer 打进成品 jar，玩家无需额外安装
 tasks.named('jar') {
-    archiveFileName = 'MSCS-Forge-1.0.0.jar'
+    archiveFileName = 'MSCS-Forge-1.1.0.jar'
     from {
         configurations.runtimeClasspath
             .filter { it.name.startsWith('jlayer') }

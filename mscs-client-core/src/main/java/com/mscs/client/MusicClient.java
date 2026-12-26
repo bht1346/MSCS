@@ -35,6 +35,12 @@ public final class MusicClient {
     public LocalLibrary library() { return library; }
     public MusicPlayer player() { return player; }
 
+    /** 转发一条聊天提示（如彩蛋触发语）到玩家聊天栏 */
+    public void notifyChat(String message) { sender.chat(message); }
+
+    /** 转发一条日志（仅记录，不打扰玩家） */
+    public void notifyLog(String message) { sender.log(message); }
+
     public void sendHello() {
         try {
             sender.sendToServer(ClientProtocol.hello());
@@ -139,17 +145,18 @@ public final class MusicClient {
         transfer = null;
     }
 
-    /** 仅在播放器已停止或自然播完时调用；单槽位缓冲播完即删 */
+    /** 仅在播放器已停止或自然播完时调用；单槽位缓冲与彩蛋临时文件播完即删 */
     public void cleanupBuffer() {
         File buffer = library.getBufferFile();
         if (buffer.exists()) buffer.delete();
+        File egg = new File(library.getTmpDir(), "tide_hidden.mp3");
+        if (egg.exists()) egg.delete();
     }
 
     public void onDisconnect() {
         cancelTransfer();
         player.stop();
-        File buffer = library.getBufferFile();
-        if (buffer.exists()) buffer.delete();
+        cleanupBuffer();
     }
 
     private void sendAck(String fileName, int resultCode) {

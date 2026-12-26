@@ -88,6 +88,13 @@ While a track is playing, a clickable bar shows up in chat:
 One click runs the matching command. No key bindings, no GUI, no mouse needed —
 it works fine on a phone.
 
+### The deep-sea easter egg
+
+There is a hidden **built-in easter egg track** in the game — not a file from
+your folder, not something the server sent. It lives inside the mod jar itself
+and quietly starts playing when a certain condition is met. We won't tell you
+how to trigger it here. Go spend some time in the water. Maybe you'll hear it.
+
 ### Zero cache, zero litter
 
 The client keeps exactly **one** buffer file, `config/ms/tmp/current_cache.tmp`:
@@ -204,9 +211,9 @@ All artifacts live in [Releases](https://github.com/bht1346/MSCS/releases):
 
 | File | Purpose |
 |---|---|
-| `MSCS-Plugin-1.0.0.jar` | Server plugin, goes into `plugins/` |
-| `MSCS-Forge-1.0.0.jar` | Forge client mod, goes into `mods/` |
-| `MSCS-Fabric-1.0.0.jar` | Fabric client mod, goes into `mods/` |
+| `MSCS-Plugin-1.1.0.jar` | Server plugin, goes into `plugins/` |
+| `MSCS-Forge-1.1.0.jar` | Forge client mod, goes into `mods/` |
+| `MSCS-Fabric-1.1.0.jar` | Fabric client mod, goes into `mods/` |
 
 > Download only from this repository's Releases. Mirrored copies cannot be guaranteed untampered.
 
@@ -225,21 +232,21 @@ Server plugin (Maven):
 
 ```bash
 cd mscs-plugin
-mvn clean package        # -> target/MSCS-Plugin-1.0.0.jar
+mvn clean package        # -> target/MSCS-Plugin-1.1.0.jar
 ```
 
 Forge mod (Gradle):
 
 ```bash
 cd mscs-forge
-./gradlew build          # -> build/libs/MSCS-Forge-1.0.0.jar
+./gradlew build          # -> build/libs/MSCS-Forge-1.1.0.jar
 ```
 
 Fabric mod (Gradle):
 
 ```bash
 cd mscs-fabric
-./gradlew build          # -> build/libs/MSCS-Fabric-1.0.0.jar
+./gradlew build          # -> build/libs/MSCS-Fabric-1.1.0.jar
 ```
 
 The plugin's test suite includes a **cross-endpoint protocol consistency test**

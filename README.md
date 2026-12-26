@@ -84,6 +84,12 @@
 点一下就是执行对应的指令。全程不需要按键绑定，不需要图形界面，
 不需要动鼠标——手机端玩家也能玩。
 
+### 深海彩蛋
+
+游戏里还藏了一段**内置彩蛋音乐**——不是你目录里的歌，也不是服务器发的，
+它就在模组 jar 里，条件达成时会自己悄悄响起来。至于怎么触发，
+我们不写在文档里，去水里待一会儿吧，或许你会听见的。
+
 ### 零缓存，不留垃圾
 
 客户端只保留**一个**临时缓冲文件 `config/ms/tmp/current_cache.tmp`：
@@ -200,9 +206,9 @@
 
 | 文件 | 用途 |
 |---|---|
-| `MSCS-Plugin-1.0.0.jar` | 服务端插件，放进 `plugins/` |
-| `MSCS-Forge-1.0.0.jar` | Forge 客户端模组，放进 `mods/` |
-| `MSCS-Fabric-1.0.0.jar` | Fabric 客户端模组，放进 `mods/` |
+| `MSCS-Plugin-1.1.0.jar` | 服务端插件，放进 `plugins/` |
+| `MSCS-Forge-1.1.0.jar` | Forge 客户端模组，放进 `mods/` |
+| `MSCS-Fabric-1.1.0.jar` | Fabric 客户端模组，放进 `mods/` |
 
 > 建议只从本仓库的 Releases 下载。第三方转载的安装包无法保证内容未被篡改。
 
@@ -221,21 +227,21 @@ cd MSCS
 
 ```bash
 cd mscs-plugin
-mvn clean package        # 产物：target/MSCS-Plugin-1.0.0.jar
+mvn clean package        # 产物：target/MSCS-Plugin-1.1.0.jar
 ```
 
 Forge 模组（Gradle）：
 
 ```bash
 cd mscs-forge
-./gradlew build          # 产物：build/libs/MSCS-Forge-1.0.0.jar
+./gradlew build          # 产物：build/libs/MSCS-Forge-1.1.0.jar
 ```
 
 Fabric 模组（Gradle）：
 
 ```bash
 cd mscs-fabric
-./gradlew build          # 产物：build/libs/MSCS-Fabric-1.0.0.jar
+./gradlew build          # 产物：build/libs/MSCS-Fabric-1.1.0.jar
 ```
 
 服务端插件的测试包含**三端协议一致性单测**（`mscs-plugin/src/test/java/com/mscs/plugin/ProtocolTest.java`），

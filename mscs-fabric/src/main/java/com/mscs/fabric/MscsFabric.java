@@ -1,8 +1,10 @@
 package com.mscs.fabric;
 
+import com.mscs.client.EasterEgg;
 import com.mscs.client.MusicClient;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
@@ -13,6 +15,7 @@ import org.slf4j.LoggerFactory;
 public final class MscsFabric implements ClientModInitializer {
     private static final Logger LOGGER = LoggerFactory.getLogger("mscs");
     private static MusicClient client;
+    private static EasterEgg easterEgg;
 
     @Override
     public void onInitializeClient() {
@@ -40,9 +43,21 @@ public final class MscsFabric implements ClientModInitializer {
         // 26.3 起用 ClientLevelEvents 替代旧的 ClientPlayConnectionEvents
         ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((mc, level) -> {
             client.onDisconnect();
+            easterEgg.reset();
             client.sendHello();
         });
         ClientPlayNetworking.registerGlobalReceiver(MscsPayload.TYPE,
                 (payload, context) -> context.client().execute(() -> client.onServerPacket(payload.data())));
+
+        // 内置彩蛋：在完整水源中持续停留达到阈值后触发
+        easterEgg = new EasterEgg(client);
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            if (mc.player != null && mc.level != null) {
+                easterEgg.tick(mc.player.isAlive(), mc.player.isUnderWater(), mc.player.isSpectator());
+            } else {
+                easterEgg.reset();
+            }
+            easterEgg.tryDispatch();
+        });
     }
 }

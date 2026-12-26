@@ -2,6 +2,7 @@ package com.mscs.forge;
 
 import com.mojang.logging.LogUtils;
 import com.mscs.client.ClientProtocol;
+import com.mscs.client.EasterEgg;
 import com.mscs.client.MusicClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -11,6 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.event.TickEvent.ClientTickEvent;
 import net.minecraftforge.event.network.CustomPayloadEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.loading.FMLPaths;
@@ -62,6 +64,23 @@ public final class MscsForge {
         });
 
         ClientPlayerNetworkEvent.LoggingIn.BUS.addListener(event -> client.sendHello());
-        ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(event -> client.onDisconnect());
+        ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(event -> {
+            client.onDisconnect();
+            easterEgg.reset();
+        });
+
+        // 内置彩蛋：在完整水源中持续停留达到阈值后触发
+        easterEgg = new EasterEgg(client);
+        ClientTickEvent.Post.BUS.addListener(event -> {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player != null && mc.level != null) {
+                easterEgg.tick(mc.player.isAlive(), mc.player.isUnderWater(), mc.player.isSpectator());
+            } else {
+                easterEgg.reset();
+            }
+            easterEgg.tryDispatch();
+        });
     }
+
+    private static EasterEgg easterEgg;
 }
