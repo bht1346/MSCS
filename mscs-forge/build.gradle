@@ -5,7 +5,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
 }
 
-version = '2.0.0'
+version = '2.1.0'
 group = 'com.mscs'
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -45,7 +45,7 @@ tasks.withType(JavaCompile).configureEach {
 
 // 把 JLayer 打进成品 jar，玩家无需额外安装
 tasks.named('jar') {
-    archiveFileName = 'MSCS-Forge-2.0.0.jar'
+    archiveFileName = 'MSCS-Forge-2.1.0.jar'
     from {
         configurations.runtimeClasspath
             .filter { it.name.startsWith('jlayer') }

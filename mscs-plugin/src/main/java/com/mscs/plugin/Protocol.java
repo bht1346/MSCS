@@ -59,6 +59,10 @@ public final class Protocol {
     }
 
     public static byte[] dataChunk(String fileName, int totalChunks, int index, byte[] data, int length) throws IOException {
+        return dataChunk(fileName, totalChunks, index, data, 0, length);
+    }
+
+    public static byte[] dataChunk(String fileName, int totalChunks, int index, byte[] data, int offset, int length) throws IOException {
         ByteArrayOutputStream bos = buffer();
         DataOutputStream dos = out(bos);
         dos.writeInt(DATA_CHUNK);
@@ -66,7 +70,7 @@ public final class Protocol {
         dos.writeInt(totalChunks);
         dos.writeInt(index);
         dos.writeInt(length);
-        dos.write(data, 0, length);
+        dos.write(data, offset, length);
         dos.flush();
         return bos.toByteArray();
     }

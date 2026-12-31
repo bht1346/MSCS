@@ -59,18 +59,19 @@ No registration, no manifest file, no playlists, no numeric IDs.
 Drop a `.mp3` in and the plugin or mod picks it up immediately — **the filename is the song name**.
 
 ```
-Server  plugins/MSCS/songs/     songs for everyone on the server
-Client  config/ms/              your own songs, only you can play them
-Client  config/ms/tmp/          transfer buffer and non-music files, skipped by the scanner
+Plugin server   plugins/MSCS/songs/     songs for everyone on the server
+Modded server   config/mscs/songs/      songs for everyone (Fabric / Forge dedicated servers)
+Client          config/ms/              your own songs, only you can play them
+Client          config/ms/tmp/          transfer buffer and non-music files, skipped by the scanner
 ```
 
 Delete a file and the song is gone. No hidden directories, no registration ceremony —
 every file sits where you can plainly see it.
 
-### One protocol, three artifacts
+### One protocol, five artifacts
 
-The server plugin, the Forge mod and the Fabric mod talk to each other through the
-simplest mechanism the game already provides:
+Plugin servers, Fabric/Forge dedicated servers, and Forge/Fabric clients all talk to
+each other through the simplest mechanism the game already provides:
 **channel `mscs:main` plus a byte array** — vanilla Plugin Message.
 So Forge players and Fabric players can share the same server and the same music.
 
@@ -112,10 +113,11 @@ The premise of this project is simple: someone wants to add music to a server th
 do not own. Therefore:
 
 - **No Paper-only APIs** — one jar runs on Paper, Purpur, Spigot, CraftBukkit and other mainstream plugin servers
+- **Dedicated modded servers supported** — separate Fabric and Forge server mods, no Bukkit layer required
 - **0-mixin** — official events and official APIs only
 - **No accounts, no telemetry**; the only network call the client ever makes is fetching the easter-egg track from a public repository
 - **Visible folders plus a `说明.txt`** so ordinary players never get spooked by an unfamiliar file
-- Permission checks use standard Bukkit permission nodes, so any permission plugin works
+- Plugin servers use standard Bukkit permission nodes; modded servers use OP-based tiers plus a config file, neither depends on a specific permission mod
 
 ---
 
@@ -123,11 +125,18 @@ do not own. Therefore:
 
 ### For server owners
 
-1. Download `MSCS-Plugin-*.jar` from [Releases](https://github.com/bht1346/MSCS/releases)
-2. Drop it into `plugins/`
-3. Start the server — `plugins/MSCS/songs/` is created automatically
-4. Put your MP3 files into `plugins/MSCS/songs/`
-5. (Optional) grant `mscs.level.1` … `mscs.level.4` to your admin groups in your permission plugin
+Pick the jar for your server type and drop it into the matching folder:
+
+| Server type | Download | Folder | Song library |
+|---|---|---|---|
+| Paper / Purpur / Spigot / CraftBukkit | `MSCS-Plugin-*.jar` | `plugins/` | `plugins/MSCS/songs/` |
+| Fabric dedicated server | `MSCS-Fabric-Server-*.jar` | `mods/` | `config/mscs/songs/` |
+| Forge dedicated server | `MSCS-Forge-Server-*.jar` | `mods/` | `config/mscs/songs/` |
+
+1. Download from [Releases](https://github.com/bht1346/MSCS/releases)
+2. Drop it into the folder above and start the server — the song library and `说明.txt` are created automatically
+3. Put MP3 files into the song library; they are picked up without a restart
+4. On plugin servers, optionally grant `mscs.level.1` … `mscs.level.4` in your permission plugin; on modded servers, OP / console is tier 4 by default
 
 That is the whole setup. One jar, no dependencies.
 
@@ -191,9 +200,10 @@ Toggling:
 /ms st svipplayer false     revoke tier-4 admins' music permission
 ```
 
-Admin tiers come from the **standard Bukkit permission nodes** `mscs.level.1` …
-`mscs.level.4`. Grant them in whichever permission plugin the server already uses
-(LuckPerms, PermissionsEx, a built-in system) — the plugin itself depends on none of them.
+Admin tiers depend on the server type:
+
+- **Plugin servers**: **standard Bukkit permission nodes** `mscs.level.1` … `mscs.level.4`. Grant them in whichever permission plugin the server already uses (LuckPerms, PermissionsEx, a built-in system) — the plugin itself depends on none of them.
+- **Modded servers (Fabric / Forge)**: OP / console is treated as tier 4, regular players as tier 0. The five tier switches are stored in `config/mscs/permissions.yml` and edited by OP via `/ms st <tier> <true|false>`.
 
 ---
 
@@ -201,7 +211,9 @@ Admin tiers come from the **standard Bukkit permission nodes** `mscs.level.1` �
 
 | Side | Target | Stack | Notes |
 |---|---|---|---|
-| Server | Minecraft **26.4 / 26.4.1** | Bukkit/Spigot standard API, Java 25 | One jar for Paper / Purpur / Spigot / CraftBukkit |
+| Plugin server | Minecraft **26.4 / 26.4.1** | Bukkit/Spigot standard API, Java 25 | One jar for Paper / Purpur / Spigot / CraftBukkit |
+| Fabric server | Minecraft **26.4 / 26.4.1** | Fabric Loader **0.20.1** + Fabric API **0.169.4+26.4** | `environment: server`, 0-mixin |
+| Forge server | Minecraft **26.4 / 26.4.1** | Forge **67.0.8** (works with Forge 67.x / 68.x), Java 25 | 0-mixin |
 | Client | Minecraft **26.4 / 26.4.1** | Forge **67.0.8** (works with Forge 67.x / 68.x), Java 25 | 0-mixin |
 | Client | Minecraft **26.4 / 26.4.1** | Fabric Loader **0.20.1** + Fabric API **0.169.4+26.4** (use the matching 26.4.1 build on 26.4.1) | 0-mixin |
 
@@ -218,9 +230,11 @@ All artifacts live in [Releases](https://github.com/bht1346/MSCS/releases):
 
 | File | Purpose |
 |---|---|
-| `MSCS-Plugin-2.0.0.jar` | Server plugin, goes into `plugins/` |
-| `MSCS-Forge-2.0.0.jar` | Forge client mod, goes into `mods/` |
-| `MSCS-Fabric-2.0.0.jar` | Fabric client mod, goes into `mods/` |
+| `MSCS-Plugin-2.1.0.jar` | Plugin server, goes into `plugins/` |
+| `MSCS-Fabric-Server-2.1.0.jar` | Fabric dedicated server mod, goes into server `mods/` |
+| `MSCS-Forge-Server-2.1.0.jar` | Forge dedicated server mod, goes into server `mods/` |
+| `MSCS-Forge-2.1.0.jar` | Forge client mod, goes into client `mods/` |
+| `MSCS-Fabric-2.1.0.jar` | Fabric client mod, goes into client `mods/` |
 
 > Download only from this repository's Releases. Mirrored copies cannot be guaranteed untampered.
 
@@ -235,33 +249,35 @@ git clone https://github.com/bht1346/MSCS.git
 cd MSCS
 ```
 
-Server plugin (Maven):
+Server core tests (Maven):
+
+```bash
+cd mscs-server-core
+mvn test
+```
+
+Plugin server (Maven):
 
 ```bash
 cd mscs-plugin
-mvn clean package        # -> target/MSCS-Plugin-1.1.0.jar
+mvn clean package        # -> target/MSCS-Plugin-2.1.0.jar
 ```
 
-Forge mod (Gradle):
+Forge / Fabric server mods and client mods (Gradle):
 
 ```bash
-cd mscs-forge
-./gradlew build          # -> build/libs/MSCS-Forge-1.1.0.jar
+cd mscs-forge-server  && ./gradlew build   # -> build/libs/MSCS-Forge-Server-2.1.0.jar
+cd mscs-fabric-server && ./gradlew build   # -> build/libs/MSCS-Fabric-Server-2.1.0.jar
+cd mscs-forge         && ./gradlew build   # -> build/libs/MSCS-Forge-2.1.0.jar
+cd mscs-fabric        && ./gradlew build   # -> build/libs/MSCS-Fabric-2.1.0.jar
 ```
 
-Fabric mod (Gradle):
-
-```bash
-cd mscs-fabric
-./gradlew build          # -> build/libs/MSCS-Fabric-1.1.0.jar
-```
-
-The plugin's test suite includes a **cross-endpoint protocol consistency test**
-(`mscs-plugin/src/test/java/com/mscs/plugin/ProtocolTest.java`). Change the wire
+The server core test suite includes a **cross-endpoint protocol consistency test**
+(`mscs-server-core/src/test/java/com/mscs/server/ServerCoreTest.java`). Change the wire
 format on one side and `mvn test` goes red:
 
 ```bash
-cd mscs-plugin && mvn test
+cd mscs-server-core && mvn test
 ```
 
 ---
@@ -271,16 +287,20 @@ cd mscs-plugin && mvn test
 ```
 MSCS/
 ├── mscs-client-core/      pure-Java client core (protocol / scanner / JLayer player / chunk reassembly)
-├── mscs-plugin/           server plugin (Bukkit standard API)
+├── mscs-server-core/      pure-Java server core (protocol / library / chunk transfer / permissions / commands)
+├── mscs-plugin/           plugin server (Bukkit standard API)
+├── mscs-fabric-server/    Fabric dedicated server mod
+├── mscs-forge-server/     Forge dedicated server mod
 ├── mscs-forge/            Forge client mod
 ├── mscs-fabric/           Fabric client mod
-├── .github/workflows/     CI: builds all three artifacts and publishes them to Releases
+├── .github/workflows/     CI: builds all five artifacts and publishes them to Releases
 ├── LICENSE                GPL-3.0
 └── README.md
 ```
 
-`mscs-client-core` is reused at **source level** by both the Forge and the Fabric
-project, so the two clients behave identically while still shipping separate jars.
+`mscs-client-core` is reused at **source level** by both client mods, and
+`mscs-server-core` by both dedicated server mods, so every side behaves identically
+while still shipping separate jars.
 
 ---
 
@@ -288,12 +308,12 @@ project, so the two clients behave identically while still shipping separate jar
 
 - **Bugs and feature requests**: open an [issue](https://github.com/bht1346/MSCS/issues)
 - **Code**: fork, branch, open a pull request
-- **CI**: every push and pull request builds all three artifacts; tagging `v*` publishes a Release with the jars attached
+- **CI**: every push and pull request builds all five artifacts; tagging `v*` publishes a Release with the jars attached
 - **Translations**: more README languages are welcome — Chinese and English ship today
 
 Before touching the protocol, the folder layout or command behaviour, read
-`mscs-client-core` and `mscs-plugin/Protocol.java`. **All three ends must stay
-byte-for-byte identical**, so change them together.
+`mscs-client-core`, `mscs-server-core`, `mscs-plugin/Protocol.java` and the two
+payload classes. **All ends must stay byte-for-byte identical**, so change them together.
 
 ---
 

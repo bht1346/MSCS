@@ -70,7 +70,7 @@ public final class TransferManager {
             int offset = i * Protocol.CHUNK_SIZE;
             int length = Math.min(Protocol.CHUNK_SIZE, job.data.length - offset);
             try {
-                plugin.send(player, Protocol.dataChunk(job.fileName, job.totalChunks, i, job.data, length));
+                plugin.send(player, Protocol.dataChunk(job.fileName, job.totalChunks, i, job.data, offset, length));
             } catch (IOException e) {
                 plugin.getLogger().warning("分块发送失败: " + e.getMessage());
                 active.remove(player.getUniqueId(), job);

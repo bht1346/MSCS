@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+    id 'idea'
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+version = '2.1.0'
+group = 'com.mscs'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+// 纯 Java 服务端核心源码级复用，产出独立服务端模组 jar
+sourceSets.main.java.srcDir '../mscs-server-core/src/main/java'
+
+minecraft {
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+        }
+        register('server')
+    }
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    // 默认以 26.4 编译；26.4.1 与 26.4 的 API 一致，同一 jar 同时兼容两者
+    def forgeVersion = project.findProperty('forge_version') ?: '26.4-67.0.8'
+    implementation minecraft.dependency("net.minecraftforge:forge:${forgeVersion}")
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar') {
+    archiveFileName = 'MSCS-Forge-Server-2.1.0.jar'
+}

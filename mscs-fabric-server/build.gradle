@@ -1,0 +1,51 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+version = project.property('version')
+group = project.property('group')
+
+// 纯 Java 服务端核心源码级复用，产出独立服务端模组 jar
+sourceSets.main.java.srcDir '../mscs-server-core/src/main/java'
+
+loom {
+    // 26.4 / 26.4.1 无官方映射文件，官方 jar 已带可读类名
+    noIntermediateMappings()
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+        content {
+            includeGroupByRegex 'net\\.fabricmc(\\..*)?'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings files('mappings/empty-mappings.jar')
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    // 26.4 无官方映射，fabric-api 的 sources jar 仍为中间名无法重映射；仅取主 jar
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${fabric_api_version}") {
+        artifact { type = 'jar' }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar') {
+    archiveFileName = 'MSCS-Fabric-Server-2.1.0.jar'
+}

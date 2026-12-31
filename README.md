@@ -57,9 +57,10 @@
 把 `.mp3` 文件丢进目录，插件和模组立刻就能识别到它，**文件名就是歌名**。
 
 ```
-服务端 plugins/MSCS/songs/     服主自放的歌，全服可听
-客户端 config/ms/              你自己的歌，只有你能听
-客户端 config/ms/tmp/          临时缓冲与非音乐文件，扫描时整体跳过
+插件服  plugins/MSCS/songs/    服主自放的歌，全服可听
+模组服  config/mscs/songs/     服主自放的歌，全服可听（Fabric / Forge 专用服）
+客户端  config/ms/             你自己的歌，只有你能听
+客户端  config/ms/tmp/         临时缓冲与非音乐文件，扫描时整体跳过
 ```
 
 删除一个文件，这个歌就没了。没有隐藏目录，没有花哨的注册流程——所有文件都明明白白摆在你能看见的地方。
@@ -110,21 +111,28 @@
 - **0-mixin**，全部使用官方事件与官方 API
 - **不碰账号、不碰隐私**；除彩蛋音乐会从公开仓库拉取外，客户端不联任何外网
 - **全可见目录 + `说明.txt`**，普通玩家打开文件夹就知道是怎么回事，不会以为你装了带毒的软件
-- 权限判断走标准 Bukkit 权限节点，服主用任何权限插件都能配
+- 插件服走标准 Bukkit 权限节点，模组服走 OP 判级 + 等级开关文件，均不依赖特定权限插件
 
 ---
 
 ## 快速开始
 
-### 服主：安装服务端插件
+### 服主：安装服务端
 
-1. 从 [Releases](https://github.com/bht1346/MSCS/releases) 下载 `MSCS-Plugin-*.jar`
-2. 丢进 `plugins/` 目录
-3. 启动服务器，首次运行会自动生成 `plugins/MSCS/songs/` 目录
-4. 把你的 MP3 放进 `plugins/MSCS/songs/`
-5. （可选）在你的权限插件里给管理员组加上 `mscs.level.1` ~ `mscs.level.4` 节点
+按你的服务器类型选一个 jar，放到对应目录即可：
 
-完事。服务器端只需要这一个 jar，不需要任何依赖。
+| 服务器类型 | 下载文件 | 放置目录 | 曲库目录 |
+|---|---|---|---|
+| Paper / Purpur / Spigot / CraftBukkit | `MSCS-Plugin-*.jar` | `plugins/` | `plugins/MSCS/songs/` |
+| Fabric 专用服 | `MSCS-Fabric-Server-*.jar` | `mods/` | `config/mscs/songs/` |
+| Forge 专用服 | `MSCS-Forge-Server-*.jar` | `mods/` | `config/mscs/songs/` |
+
+1. 从 [Releases](https://github.com/bht1346/MSCS/releases) 下载对应 jar
+2. 放进上表目录，启动服务器，首次运行会自动生成曲库目录与 `说明.txt`
+3. 把 MP3 放进曲库目录，即自动识别，无需重启
+4. 插件服可在权限插件里给管理员组加 `mscs.level.1` ~ `mscs.level.4`；模组服 OP / 控制台默认 4 级
+
+完事。服务器端只需要这一个 jar，不需要任何额外依赖。
 
 ### 玩家：安装客户端模组
 
@@ -185,9 +193,10 @@
 /ms st svipplayer false     关闭四级管理员的音乐权限
 ```
 
-管理员的等级来自**标准 Bukkit 权限节点** `mscs.level.1` ~ `mscs.level.4`，
-服主在任意权限插件（LuckPerms、PermissionsEx、自带权限体系）里给对应分组加节点即可，
-插件不依赖任何特定权限插件的 API。
+管理员的等级来源按服务端类型区分：
+
+- **插件服**：来自**标准 Bukkit 权限节点** `mscs.level.1` ~ `mscs.level.4`，服主在任意权限插件（LuckPerms 等）里给对应分组加节点即可，不依赖任何特定权限插件 API。
+- **模组服（Fabric / Forge）**：OP / 控制台视为 4 级，普通玩家视为 0 级；5 个等级开关保存在 `config/mscs/permissions.yml`，由 OP 用 `/ms st <等级> <true|false>` 调整。
 
 ---
 
@@ -195,11 +204,13 @@
 
 | 端 | 目标版本 | 技术栈 | 说明 |
 |---|---|---|---|
-| 服务端 | Minecraft **26.4 / 26.4.1** | Bukkit/Spigot 标准 API，Java 25 | 一个 jar 通用，Paper / Purpur / Spigot / CraftBukkit 均可用 |
+| 插件服服务端 | Minecraft **26.4 / 26.4.1** | Bukkit/Spigot 标准 API，Java 25 | 一个 jar 通用，Paper / Purpur / Spigot / CraftBukkit 均可用 |
+| Fabric 专用服 | Minecraft **26.4 / 26.4.1** | Fabric Loader **0.20.1** + Fabric API **0.169.4+26.4** | `environment: server`，0-mixin |
+| Forge 专用服 | Minecraft **26.4 / 26.4.1** | Forge **67.0.8**（兼容 67.x / 68.x），Java 25 | 0-mixin |
 | 客户端 | Minecraft **26.4 / 26.4.1** | Forge **67.0.8**（兼容 Forge 67.x / 68.x），Java 25 | 0-mixin |
 | 客户端 | Minecraft **26.4 / 26.4.1** | Fabric Loader **0.20.1** + Fabric API **0.169.4+26.4**（26.4.1 需对应 26.4.1 的 Fabric API） | 0-mixin |
 
-26.4 与 26.4.1 的原版及 Forge/Fabric API 一致，因此**三端各只需一个 jar 即可同时兼容两个版本**。
+26.4 与 26.4.1 的原版及 Forge/Fabric API 一致，因此**每个端各只需一个 jar 即可同时兼容两个版本**。
 服务端与客户端通过原版 `CustomPayload`（Plugin Message）通信，通道名 `mscs:main`。
 音频解码使用纯 Java 库 **JLayer**，无原生库依赖，已内置进模组 jar。
 
@@ -211,9 +222,11 @@
 
 | 文件 | 用途 |
 |---|---|
-| `MSCS-Plugin-2.0.0.jar` | 服务端插件，放进 `plugins/` |
-| `MSCS-Forge-2.0.0.jar` | Forge 客户端模组，放进 `mods/` |
-| `MSCS-Fabric-2.0.0.jar` | Fabric 客户端模组，放进 `mods/` |
+| `MSCS-Plugin-2.1.0.jar` | 插件服服务端，放进 `plugins/` |
+| `MSCS-Fabric-Server-2.1.0.jar` | Fabric 专用服模组，放进服务端 `mods/` |
+| `MSCS-Forge-Server-2.1.0.jar` | Forge 专用服模组，放进服务端 `mods/` |
+| `MSCS-Forge-2.1.0.jar` | Forge 客户端模组，放进客户端 `mods/` |
+| `MSCS-Fabric-2.1.0.jar` | Fabric 客户端模组，放进客户端 `mods/` |
 
 > 建议只从本仓库的 Releases 下载。第三方转载的安装包无法保证内容未被篡改。
 
@@ -228,32 +241,34 @@ git clone https://github.com/bht1346/MSCS.git
 cd MSCS
 ```
 
+服务端核心单测（Maven）：
+
+```bash
+cd mscs-server-core
+mvn test
+```
+
 服务端插件（Maven）：
 
 ```bash
 cd mscs-plugin
-mvn clean package        # 产物：target/MSCS-Plugin-1.1.0.jar
+mvn clean package        # 产物：target/MSCS-Plugin-2.1.0.jar
 ```
 
-Forge 模组（Gradle）：
+Forge / Fabric 服务端模组与客户端模组（Gradle）：
 
 ```bash
-cd mscs-forge
-./gradlew build          # 产物：build/libs/MSCS-Forge-1.1.0.jar
+cd mscs-forge-server  && ./gradlew build   # 产物：build/libs/MSCS-Forge-Server-2.1.0.jar
+cd mscs-fabric-server && ./gradlew build   # 产物：build/libs/MSCS-Fabric-Server-2.1.0.jar
+cd mscs-forge         && ./gradlew build   # 产物：build/libs/MSCS-Forge-2.1.0.jar
+cd mscs-fabric        && ./gradlew build   # 产物：build/libs/MSCS-Fabric-2.1.0.jar
 ```
 
-Fabric 模组（Gradle）：
-
-```bash
-cd mscs-fabric
-./gradlew build          # 产物：build/libs/MSCS-Fabric-1.1.0.jar
-```
-
-服务端插件的测试包含**三端协议一致性单测**（`mscs-plugin/src/test/java/com/mscs/plugin/ProtocolTest.java`），
+服务端核心的测试包含**五端协议一致性单测**（`mscs-server-core/src/test/java/com/mscs/server/ServerCoreTest.java`），
 任何一端改动包格式都会让 `mvn test` 变红：
 
 ```bash
-cd mscs-plugin && mvn test
+cd mscs-server-core && mvn test
 ```
 
 ---
@@ -263,16 +278,19 @@ cd mscs-plugin && mvn test
 ```
 MSCS/
 ├── mscs-client-core/      纯 Java 客户端核心（协议 / 目录扫描 / JLayer 播放器 / 分块重组）
-├── mscs-plugin/           服务端插件（Bukkit 标准 API）
+├── mscs-server-core/      纯 Java 服务端核心（协议 / 曲库 / 分块下发 / 权限 / 指令）
+├── mscs-plugin/           插件服服务端（Bukkit 标准 API）
+├── mscs-fabric-server/    Fabric 专用服模组
+├── mscs-forge-server/     Forge 专用服模组
 ├── mscs-forge/            Forge 客户端模组
 ├── mscs-fabric/           Fabric 客户端模组
-├── .github/workflows/     CI：自动构建三端并发布到 Releases
+├── .github/workflows/     CI：自动构建五端并发布到 Releases
 ├── LICENSE                GPL-3.0
 └── README.md
 ```
 
-`mscs-client-core` 被 Forge 与 Fabric 两个工程**源码级复用**，各自产出独立 jar，
-保证两端行为完全一致，同时不引入任何额外依赖。
+`mscs-client-core` 与 `mscs-server-core` 均为零外部依赖的纯 Java 核心，被各平台工程**源码级复用**，
+各自产出独立 jar；核心单测会交叉比对客户端、插件服与模组服三份协议实现，保证逐字节一致。
 
 ---
 
@@ -280,11 +298,11 @@ MSCS/
 
 - **发现 Bug / 想要功能**：提 [Issue](https://github.com/bht1346/MSCS/issues)
 - **参与实现**：Fork 后开分支，提交 PR
-- **CI**：每次 push 与 PR 都会自动构建三端；打 `v*` 标签会触发自动发布 Release 并附带成品 jar
+- **CI**：每次 push 与 PR 都会自动构建五端；打 `v*` 标签会触发自动发布 Release 并附带成品 jar
 - **翻译**：欢迎补充其它语言的 README，目前提供简体中文与 English
 
-改协议、改目录规则、改指令行为之前，请先看 `mscs-client-core` 与 `mscs-plugin/Protocol.java`，
-**三端字节格式必须逐字节一致**，改了一端就三端一起改。
+改协议、改目录规则、改指令行为之前，请先看 `mscs-client-core`、`mscs-server-core`、
+`mscs-plugin/Protocol.java` 与两个载荷类，**各端字节格式必须逐字节一致**，改了一端就一起改。
 
 ---
 

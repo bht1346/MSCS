@@ -2,6 +2,23 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [2.1.0] - 2026-12-31
+
+新增 Fabric / Forge 专用服模组，覆盖模组服务器。
+
+### 新增
+
+- 抽出零依赖纯 Java 模块 `mscs-server-core`：协议编解码、曲库扫描、24KB 分块下发、等级开关与 `/ms` 指令解析
+- 新增 `MSCS-Fabric-Server-2.1.0.jar`：Fabric 专用服模组，使用 `ServerPlayNetworking` 收发 `mscs:main`、Brigadier 注册 `/ms`、`ServerTickEvents` 驱动分块
+- 新增 `MSCS-Forge-Server-2.1.0.jar`：Forge 专用服模组，使用 `CustomPayloadEvent.BUS` + `ForgePayload`、`RegisterCommandsEvent.BUS` 与 `TickEvent.ServerTickEvent.Post`
+- 模组服曲库目录为 `config/mscs/songs/`，权限采用 OP 判级（OP / 控制台 4 级，普通玩家 0 级）+ `config/mscs/permissions.yml` 等级开关
+- CI 增加服务端核心单测与两个服务端模组构建，Release 一并发布五个 jar
+
+### 修复
+
+- 修复多块文件传输时每块都从 `data[0]` 截取的问题，改为按 `offset` 切片；插件服与模组服同步修复
+- 服务端每 tick 清理离线玩家会话，避免跨服残留传输任务
+
 ## [2.0.0] - 2026-12-26
 
 适配 Minecraft **26.4** 与 **26.4.1**，三端主版本更新。
